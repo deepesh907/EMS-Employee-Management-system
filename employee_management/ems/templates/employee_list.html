@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0 fw-semibold">Employees</h4>
+
+            <div>
+                {% if perms.employees.add_employee %}
+                <a href="{% url 'employee_add' %}" class="btn btn-success btn-sm">
+                    + Add Employee
+                </a>
+                {% endif %}
+
+                {% if perms.employees.view_employee %}
+                <a href="{% url 'employee_export' %}" class="btn btn-outline-primary btn-sm ms-2">
+                    Export CSV
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Search -->
+        <form method="get" class="mb-3">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" placeholder="Search by name, email, position"
+                    value="{{ query }}" />
+                <button class="btn btn-primary">Search</button>
+            </div>
+        </form>
+
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Position</th>
+                        <th>Salary</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for emp in page_obj %}
+                    <tr>
+                        <td class="fw-medium">{{ emp.name }}</td>
+                        <td>{{ emp.email }}</td>
+                        <td>
+                            <span>{{ emp.position }}</span>
+                        </td>
+                        <td>₹ {{ emp.salary }}</td>
+                        <td class="text-center action-btns">
+                            {% if perms.employees.change_employee %}
+                            <a href="{% url 'employee_edit' emp.id %}" class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+                            {% endif %}
+
+                            {% if perms.employees.delete_employee %}
+                            <a href="{% url 'employee_delete' emp.id %}" class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            <div class="empty-state">
+                                No employees found. Add your first employee 🚀
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <nav>
+            <ul class="pagination justify-content-center">
+
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?q={{ query }}&page={{ page_obj.previous_page_number }}">
+                        Previous
+                    </a>
+                </li>
+                {% endif %}
+
+                <li class="page-item active">
+                    <span class="page-link">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+                </li>
+
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?q={{ query }}&page={{ page_obj.next_page_number }}">
+                        Next
+                    </a>
+                </li>
+                {% endif %}
+
+            </ul>
+        </nav>
+
+    </div>
+</div>
+
+{% endblock %}

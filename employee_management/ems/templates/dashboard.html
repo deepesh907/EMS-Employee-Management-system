@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">Dashboard</h3>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Total Employees</h6>
+                <h2 class="fw-bold text-primary">{{ total_employees }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Total Salary</h6>
+                <h2 class="fw-bold text-success">₹ {{ total_salary }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Average Salary</h6>
+                <h2 class="fw-bold text-warning">₹ {{ avg_salary }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
